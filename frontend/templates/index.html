@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Panel Usuario</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>Hola {{ nombre }} 👋</h1>
+
+<a href="/logout">Cerrar sesión</a>
+
+<form method="POST">
+    <input name="nombre" placeholder="Nombre" required>
+    <input name="curso" placeholder="Curso" required>
+    <input name="nota" type="number" step="0.1" placeholder="Nota" required>
+    <input name="horas" type="number" step="0.1" placeholder="Horas" required>
+    <button>Analizar</button>
+</form>
+
+{% if resultado %}
+<h2>Resultado</h2>
+<p>{{ resultado.prioridad }}</p>
+<pre>{{ resultado.recomendacion }}</pre>
+
+<h3>Plan</h3>
+<ul>
+{% for p in resultado.plan %}
+<li>{{ p }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+
+<h2>Historial</h2>
+<table>
+<tr><th>Curso</th><th>Nota</th><th>Horas</th></tr>
+{% for h in historial %}
+<tr>
+<td>{{ h[1] }}</td>
+<td>{{ h[2] }}</td>
+<td>{{ h[3] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>
