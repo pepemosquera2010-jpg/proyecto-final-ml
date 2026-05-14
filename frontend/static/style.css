@@ -1,167 +1,237 @@
-/* 🔥 RESET */
+
+/* ==========================================
+   RESET BÁSICO
+========================================== */
 * {
     margin: 0;
-    padding: 0;
+    padding:0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
 }
 
-/* 🌌 FONDO GENERAL */
+/* ==========================================
+   BODY
+========================================== */
 body {
-    background: linear-gradient(135deg, #0f172a, #1e293b);
-    color: #fff;
-    padding: 30px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: #333;
 }
 
-/* 🧑‍🎓 SALUDO */
+/* ==========================================
+   CONTENEDOR PRINCIPAL
+========================================== */
+body > * {
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ==========================================
+   TARJETAS
+========================================== */
+h1,
+form,
+h2,
+h3,
+table,
+pre,
+ul,
+a.btn-secondary {
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+    margin-bottom: 24px;
+}
+
+/* ==========================================
+   TITULO PRINCIPAL
+========================================== */
 h1 {
+    padding: 30px;
     text-align: center;
-    margin-bottom: 10px;
-    font-size: 2.5rem;
+    font-size: 2.2rem;
+    color: #2d3748;
 }
 
-/* 🔒 LOGOUT */
+/* ==========================================
+   ENLACES
+========================================== */
 a {
-    display: block;
-    width: fit-content;
-    margin: 0 auto 20px;
-    padding: 10px 15px;
+    text-decoration: none;
+}
+
+/* Botón Cerrar sesión */
+a[href="/logout"] {
+    display: inline-block;
     background: #ef4444;
     color: white;
-    text-decoration: none;
+    padding: 12px 22px;
     border-radius: 10px;
+    font-weight: 600;
+    margin-bottom: 25px;
     transition: 0.3s;
 }
 
-a:hover {
+a[href="/logout"]:hover {
     background: #dc2626;
-    transform: scale(1.05);
+    transform: translateY(-2px);
 }
 
-/* 📦 FORMULARIO */
+/* Botón Analizar comentarios */
+.btn-secondary {
+    display: inline-block;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+}
+
+/* ==========================================
+   FORMULARIO
+========================================== */
 form {
-    max-width: 400px;
-    margin: 0 auto;
-    background: rgba(255,255,255,0.05);
-    backdrop-filter: blur(15px);
-    padding: 25px;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    padding: 30px;
+    display: grid;
+    gap: 16px;
 }
 
-/* ✏️ INPUTS */
 input {
     width: 100%;
-    padding: 12px;
-    margin: 10px 0;
-    border: none;
+    padding: 14px 16px;
+    border: 1px solid #d1d5db;
     border-radius: 10px;
-    outline: none;
-    background: rgba(255,255,255,0.15);
-    color: white;
+    font-size: 1rem;
     transition: 0.3s;
-}
-
-input::placeholder {
-    color: rgba(255,255,255,0.7);
 }
 
 input:focus {
-    background: rgba(255,255,255,0.25);
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
 }
 
-/* 🚀 BOTÓN */
+/* ==========================================
+   BOTONES
+========================================== */
 button {
-    width: 100%;
-    padding: 12px;
-    margin-top: 10px;
-    border: none;
-    border-radius: 10px;
-    background: #22c55e;
+    background: linear-gradient(135deg, #667eea, #5a67d8);
     color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
     font-size: 1rem;
+    font-weight: bold;
     cursor: pointer;
     transition: 0.3s;
 }
 
 button:hover {
-    background: #16a34a;
-    transform: scale(1.05);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.35);
 }
 
-/* 📊 RESULTADO */
-h2 {
-    margin-top: 30px;
-    text-align: center;
+/* ==========================================
+   SECCIONES
+========================================== */
+h2,
+h3 {
+    padding: 20px 25px;
+    color: #1f2937;
+    font-size: 1.4rem;
 }
 
+/* ==========================================
+   RESULTADOS
+========================================== */
 p {
-    text-align: center;
-    font-size: 1.2rem;
+    background: #ffffff;
+    padding: 20px 25px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    font-size: 1rem;
 }
 
-/* 🧠 RECOMENDACIÓN */
 pre {
-    background: rgba(255,255,255,0.08);
-    padding: 20px;
-    border-radius: 15px;
+    padding: 25px;
     white-space: pre-wrap;
-    margin: 15px auto;
-    max-width: 600px;
+    line-height: 1.7;
+    font-family: 'Segoe UI', sans-serif;
+    color: #374151;
 }
 
-/* 📅 PLAN */
 ul {
-    list-style: none;
-    max-width: 400px;
-    margin: 0 auto;
-    padding: 0;
+    padding: 25px 45px;
 }
 
 ul li {
-    background: rgba(255,255,255,0.08);
-    padding: 10px;
-    margin: 5px 0;
-    border-radius: 10px;
-    text-align: center;
+    margin-bottom: 10px;
+    line-height: 1.6;
 }
 
-/* 📚 HISTORIAL */
+/* ==========================================
+   TABLA
+========================================== */
 table {
-    width: 80%;
-    margin: 20px auto;
+    width: 100%;
     border-collapse: collapse;
-    background: rgba(255,255,255,0.05);
-    backdrop-filter: blur(10px);
-    border-radius: 10px;
     overflow: hidden;
 }
 
-/* ENCABEZADO */
 th {
-    background: #2563eb;
-    padding: 12px;
+    background: #667eea;
+    color: white;
+    padding: 16px;
+    text-align: left;
 }
 
-/* CELDAS */
 td {
-    padding: 10px;
-    text-align: center;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 14px 16px;
+    border-bottom: 1px solid #e5e7eb;
 }
 
-/* HOVER */
+tr:nth-child(even) {
+    background: #f9fafb;
+}
+
 tr:hover {
-    background: rgba(255,255,255,0.1);
+    background: #eef2ff;
 }
 
-/* 📱 RESPONSIVE */
+/* ==========================================
+   RESPONSIVE
+========================================== */
 @media (max-width: 768px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        font-size: 1.7rem;
+        padding: 24px;
+    }
+
     form {
-        width: 90%;
+        padding: 20px;
     }
 
     table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    a[href="/logout"],
+    .btn-secondary {
         width: 100%;
+        text-align: center;
     }
 }

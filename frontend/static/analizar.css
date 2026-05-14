@@ -1,0 +1,178 @@
+
+/* ==========================================
+   RESET
+========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   BODY
+========================================== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a, #2563eb);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    color: #1f2937;
+}
+
+/* ==========================================
+   TÍTULO
+========================================== */
+h1 {
+    background: #ffffff;
+    width: 100%;
+    max-width: 850px;
+    padding: 30px;
+    text-align: center;
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+    margin-bottom: 30px;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* ==========================================
+   FORMULARIO
+========================================== */
+form {
+    background: #ffffff;
+    width: 100%;
+    max-width: 850px;
+    padding: 35px;
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+    margin-bottom: 30px;
+}
+
+/* ==========================================
+   TEXTAREA
+========================================== */
+textarea {
+    width: 100%;
+    min-height: 180px;
+    padding: 18px;
+    border: 2px solid #dbe4ff;
+    border-radius: 14px;
+    font-size: 1rem;
+    resize: vertical;
+    line-height: 1.6;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background: #f8fafc;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.15);
+}
+
+/* ==========================================
+   BOTÓN ANALIZAR
+========================================== */
+button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(37, 99, 235, 0.35);
+}
+
+/* ==========================================
+   RESULTADO
+========================================== */
+h2 {
+    background: #ecfdf5;
+    border-left: 6px solid #10b981;
+    width: 100%;
+    max-width: 850px;
+    padding: 22px 28px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+    margin-bottom: 15px;
+    color: #065f46;
+    font-size: 1.5rem;
+}
+
+p {
+    background: #ffffff;
+    width: 100%;
+    max-width: 850px;
+    padding: 20px 28px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+/* ==========================================
+   BOTÓN REGRESAR
+========================================== */
+.btn-secondary {
+    display: inline-block;
+    padding: 14px 26px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.30);
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(16, 185, 129, 0.40);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+@media (max-width: 768px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        padding: 24px;
+    }
+
+    form,
+    h2,
+    p {
+        padding: 20px;
+    }
+
+    textarea {
+        min-height: 140px;
+    }
+
+    .btn-secondary {
+        width: 100%;
+        text-align: center;
+    }
+}
+

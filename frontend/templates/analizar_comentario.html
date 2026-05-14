@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Análisis de Comentarios</title>
+    <link rel="stylesheet" href="/static/analizar.css">
+</head>
+<body>
+    <h1>Análisis de Comentarios con PLN y Red Neuronal</h1>
+
+    <form method="POST">
+        <textarea name="comentario" rows="5" cols="60"
+                  placeholder="Escribe aquí el comentario del estudiante"></textarea>
+        <br><br>
+        <button type="submit">Analizar</button>
+    </form>
+
+    {% if resultado %}
+        <h2>Resultado: {{ resultado }}</h2>
+        <p>Confianza: {{ '%.2f'|format(confianza * 100) }}%</p>
+    {% endif %}
+
+    <a href="/" class="btn-secondary">Regresar al inicio 🧠</a>
+</body>
+</html>

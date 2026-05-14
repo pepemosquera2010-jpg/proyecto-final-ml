@@ -1,11 +1,33 @@
 from flask import Flask, render_template, request, session, redirect
 
+import joblib
 
 # =========================================================
 # 🔌 BASE DE DATOS
 # =========================================================
 from database.db import get_connection
 
+
+# =========================================================
+# 🔌 MODELO DE RED NEURONAL Y PLN
+# =========================================================
+modelo_nlp = joblib.load('modelo_nlp.pkl')
+vectorizer_nlp = joblib.load('vectorizer_nlp.pkl')
+
+# =========================================================
+# 🧠 FUNCIÓN DE PREDICCIÓN PLN + RED NEURONAL
+# =========================================================
+def predecir_riesgo_texto(texto):
+    X = vectorizer_nlp.transform([texto])
+    pred = modelo_nlp.predict(X)[0]
+    prob = modelo_nlp.predict_proba(X)[0].max()
+
+    if pred == 1:
+        etiqueta = "Riesgo Académico"
+    else:
+        etiqueta = "Sin Riesgo"
+
+    return etiqueta, prob
 
 # =========================================================
 # 🤖 MODELO ML (Clasificación)
@@ -500,7 +522,23 @@ def index():
         nombre=session.get("nombre")
     )
 
+# =========================================================
+# 🚀 REDES NEURONALES
+# =========================================================
+@app.route('/analizar_comentario', methods=['GET', 'POST'])
+def analizar_comentario():
+    resultado = None
+    confianza = None
 
+    if request.method == 'POST':
+        comentario = request.form['comentario']
+        resultado, confianza = predecir_riesgo_texto(comentario)
+
+    return render_template(
+        'analizar_comentario.html',
+        resultado=resultado,
+        confianza=confianza
+    )
 
 # =========================================================
 # 🚀 RUN
@@ -512,3 +550,4 @@ if __name__ == "__main__":
         port=5000,
         debug=True
     )
+
